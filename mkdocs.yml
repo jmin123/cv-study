@@ -1,8 +1,8 @@
 site_name: CV 깊이 읽기
 site_description: 컴퓨터 비전 논문을 한국어로 이해하고 직접 구현하는 학습 사이트
-site_url: https://jeon0333.github.io/cv-study/
-repo_url: https://github.com/jeon0333/cv-study
-repo_name: jeon0333/cv-study
+site_url: https://jmin123.github.io/cv-study/
+repo_url: https://github.com/jmin123/cv-study
+repo_name: jmin123/cv-study
 edit_uri: edit/main/docs/
 docs_dir: docs
 site_dir: site
@@ -91,7 +91,13 @@ nav:
       - '6. 이해도 확인': papers/resnet/06-quiz.md
       - '7. 정리와 확장': papers/resnet/07-review.md
   - '02 · DenseNet':
-      - 학습과 실습: papers/densenet/index.md
+      - 이 단원의 목표: papers/densenet/index.md
+      - '1. 덧셈과 이어 붙이기': papers/densenet/01-connections.md
+      - '2. 성장률과 채널 계산': papers/densenet/02-growth-rate.md
+      - '3. Dense Block과 Transition': papers/densenet/03-architecture.md
+      - '4. 논문 실험 읽기': papers/densenet/04-results.md
+      - '5. PyTorch 실습': papers/densenet/05-lab.md
+      - '6. 확인 문제와 정리': papers/densenet/06-quiz.md
   - 실험 노트:
       - 실험 기록법: experiments/index.md
       - 첫 실험 계획: experiments/resnet-first-run.md
