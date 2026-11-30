@@ -19,7 +19,13 @@
         label.setAttribute('role', 'button');
         label.tabIndex = 0;
         label.setAttribute('aria-label', label.parentElement.textContent.trim() + ' 하위 목차');
-        const updateSection = () => label.setAttribute('aria-expanded', String(input.checked));
+        const updateSection = () => {
+          for (const sectionLabel of input.labels) {
+            if (sidebar.contains(sectionLabel)) {
+              sectionLabel.setAttribute('aria-expanded', String(input.checked));
+            }
+          }
+        };
         input.onchange = updateSection;
         label.onkeydown = event => {
           if (event.key === 'Enter' || event.key === ' ') {
