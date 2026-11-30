@@ -2,7 +2,7 @@
 
 ResNet 논문([Deep Residual Learning for Image Recognition](https://arxiv.org/abs/1512.03385))부터 시작해 **왜 → 개념 → 수식 → 구현 → 실험 → 복습**을 따라 학습하는 한국어 사이트입니다.
 
-- **사이트 주소(배포 후):** https://jeon0333.github.io/cv-study/
+- **사이트 주소(배포 후):** https://jmin123.github.io/cv-study/
 - **문서:** `docs/`
 - **실습 코드:** `cv_models/`
 - **GitHub Pages 자동 배포:** `.github/workflows/pages.yml`
@@ -11,7 +11,7 @@ ResNet 논문([Deep Residual Learning for Image Recognition](https://arxiv.org/a
 
 ## 1. GitHub에 첫 공개하기
 
-1. GitHub에서 **Public** 저장소를 만들고 이름을 `cv-study`로 지정합니다. (초기 README / .gitignore 없이 생성해도 됩니다.)
+1. GitHub의 `jmin123` 계정에 **Public** 저장소를 만들고 이름을 `cv-study`로 지정합니다. 초기 README와 .gitignore는 추가하지 않습니다.
 2. 이 프로젝트 폴더에서 다음을 실행합니다. 다른 이름의 저장소를 택했다면 `mkdocs.yml`의 `site_url`, `repo_url`, `repo_name`도 맞춰 바꿔 주세요.
 
 ```bash
@@ -19,7 +19,7 @@ git init
 git add .
 git commit -m "docs: start Korean CV learning site"
 git branch -M main
-git remote add origin https://github.com/jeon0333/cv-study.git
+git remote add origin https://github.com/jmin123/cv-study.git
 git push -u origin main
 ```
 
@@ -61,7 +61,7 @@ PyTorch를 공식 가이드(https://pytorch.org/get-started/locally/)에 따라 
 
 ```bash
 python -m unittest discover -s tests -v
-python cv_models/train_cifar10.py --epochs 2 --subset-size 5000
+python -m cv_models.train_cifar10 --epochs 2 --subset-size 5000
 ```
 
 첫 명령은 데이터셋 없이 네트워크 출력 형태와 역전파를 검증합니다. 두 번째 명령은 **CIFAR-10 다운로드가 필요**하고, 소규모 교육용 실습이므로 논문에 보고된 ImageNet 수치와 비교하면 안 됩니다.
