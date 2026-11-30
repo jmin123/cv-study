@@ -2,10 +2,10 @@
   <p class="study-eyebrow">COMPUTER VISION · PAPER TO PRACTICE</p>
   <h1>컴퓨터 비전, 이해하고 구현하기</h1>
   <p class="hero-lead">논문을 읽었다는 것과 이해했다는 것은 다릅니다. 여기서는 <strong>왜 이 문제가 생겼는지</strong>부터 살펴보고, 핵심 아이디어를 직접 설명하고, 코드를 실행하고, 결과를 비판적으로 읽습니다.</p>
-  <p><a class="md-button md-button--primary" href="papers/densenet/">다음 수업 · DenseNet 시작하기</a> <a class="md-button" href="guide/">학습 방법 보기</a></p>
+  <p><a class="md-button md-button--primary" href="papers/unet/">다음 수업 · U-Net 시작하기</a> <a class="md-button" href="guide/">학습 방법 보기</a></p>
 </div>
 
-ResNet 학습을 완료했습니다. 다음 단원에서는 이전 특징을 이어 붙이는 DenseNet을 공부합니다.
+DenseNet 읽기를 마쳤습니다. 이제 U-Net에서 특징을 이어 붙여 픽셀마다 마스크를 예측하는 방법을 공부합니다.
 
 ## 어디서부터 읽으면 좋을까요?
 
@@ -42,4 +42,4 @@ ResNet 학습을 완료했습니다. 다음 단원에서는 이전 특징을 이
 4. **구현으로 검증합니다.** 추론 결과뿐 아니라 입력·출력 shape와 역전파 가능 여부를 확인합니다.
 5. **논문 수치와 내 실험을 구분합니다.** 동일 데이터셋·설정이 아니라면 성능을 직접 비교하지 않습니다.
 
-**다음 단계:** [학습 안내](guide.md) → [기초 CNN](basics/cnn.md) → [ResNet 단원](papers/resnet/index.md)
+[학습 안내](guide.md) · [기초 CNN](basics/cnn.md) · [ResNet](papers/resnet/index.md) · [DenseNet](papers/densenet/index.md) · [U-Net](papers/unet/index.md)
