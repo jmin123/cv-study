@@ -27,7 +27,7 @@ source .venv/bin/activate  # Windows PowerShell은 .venv\Scripts\Activate.ps1
 # https://pytorch.org/get-started/locally/
 ```
 
-GitHub에 게시된 코드는 [cv_models/resnet.py](https://github.com/jeon0333/cv-study/blob/main/cv_models/resnet.py), [cv_models/train_cifar10.py](https://github.com/jeon0333/cv-study/blob/main/cv_models/train_cifar10.py)에서 볼 수 있습니다.
+GitHub에 게시된 코드는 [cv_models/resnet.py](https://github.com/jmin123/cv-study/blob/main/cv_models/resnet.py), [cv_models/train_cifar10.py](https://github.com/jmin123/cv-study/blob/main/cv_models/train_cifar10.py)에서 볼 수 있습니다.
 
 ## 2. 첫 번째 목표: shape를 확인하세요
 
@@ -90,7 +90,7 @@ python -m unittest discover -s tests -v
 ## 6. 소규모 CIFAR-10 학습 실험
 
 ```bash
-python cv_models/train_cifar10.py --epochs 2 --subset-size 5000 --eval-size 2000 --batch-size 128
+python -m cv_models.train_cifar10 --epochs 2 --subset-size 5000 --eval-size 2000 --batch-size 128
 ```
 
 최초 실행 시 `torchvision`이 CIFAR-10 데이터셋을 다운로드해야 합니다. 데이터셋 크기와 인터넷 연결을 확인하세요. GPU가 없다면 CPU에서도 실행되지만 실행 시간은 하드웨어에 따라 달라집니다.

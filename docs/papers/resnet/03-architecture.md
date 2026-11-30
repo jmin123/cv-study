@@ -44,7 +44,7 @@ ResNet-18/34에서 주로 쓰는 **BasicBlock**은 다음 구성을 갖습니다
 ```
 
 - 3×3 합성곱: 주변의 지역 정보를 처리합니다.
-- BN(Batch Normalization): 배치 통계를 사용하여 중간 활성값을 정규화하는 계층입니다.
+- BN(Batch Normalization): 훈련 중에는 배치 통계로, 평가 중에는 저장한 이동 통계로 중간 활성값을 정규화합니다.
 - ReLU: 음수를 0으로 바꾸는 비선형 활성화 함수입니다.
 - Shortcut: 조건이 맞으면 `identity = x`처럼 입력을 통과시킵니다.
 
@@ -54,17 +54,17 @@ ResNet-18/34에서 주로 쓰는 **BasicBlock**은 다음 구성을 갖습니다
 
 ## 3. Projection shortcut: shape를 맞춰야 한다
 
-다음 단계에서 공간 크기를 절반으로 줄이면서 채널 수를 2배로 늘린다고 합시다.
+다음 단계에서 공간 크기를 절반으로 줄이면서 채널 수를 2배로 늘린다고 합시다. 입력은 `(N, 64, 32, 32)`이고, 두 경로 모두 `(N, 128, 16, 16)`에 도달합니다.
 
-```text
-입력 x                     (8, 64, 32, 32)
- │
- ├─ 학습 경로 F(x) ───────> (8, 128, 16, 16)
- │
- └─ shortcut 1×1 conv ───> (8, 128, 16, 16)
-                              ↓
-                       두 출력을 더함
-```
+![N×64×32×32를 입력받은 두 경로가 각각 N×128×16×16을 출력하는 projection shortcut](../../assets/resnet-projection.png){ .study-diagram }
+
+| 경로 | 합성곱 | 출력 `(N, C, H, W)` |
+|---|---|---|
+| 잔차 분기의 첫 번째 층 | `3×3, stride=2, padding=1` | `(N, 128, 16, 16)` |
+| 잔차 분기의 두 번째 층 | `3×3, stride=1, padding=1` | `(N, 128, 16, 16)` |
+| Shortcut | `1×1, stride=2, padding=0` | `(N, 128, 16, 16)` |
+
+한 변의 출력 길이는 입력 길이 \(L\), 커널 크기 \(K\), 패딩 \(P\), stride \(S\)에 대해 \(\lfloor (L + 2P - K)/S \rfloor + 1\)입니다(dilation=1). 잔차 분기의 첫 번째 합성곱은 \(\lfloor (32 + 2 - 3)/2 \rfloor + 1 = 16\), shortcut은 \(\lfloor (32 - 1)/2 \rfloor + 1 = 16\)이므로 공간 크기가 맞습니다.
 
 **Projection(사영/변환) shortcut**은 shortcut에서도 변환을 수행해 shape를 맞추는 방법입니다. 가장 흔한 구현은 `kernel_size=1`의 합성곱과 적절한 stride를 사용하는 것입니다.
 
@@ -85,8 +85,10 @@ x → 1×1 Conv(채널 축소) → 3×3 Conv(공간 특징)
 
 1×1 합성곱은 공간상의 이웃을 함께 보지 않고 **같은 위치의 채널 정보**를 섞습니다. 먼저 채널 수를 줄여 3×3 합성곱의 비용을 줄이고, 마지막에 채널 수를 늘립니다.
 
+예를 들어 ResNet-50의 첫 번째 stage에서 256채널을 유지하는 블록은 `256 → 64 → 64 → 256` 순서로 채널을 바꿉니다. 해상도를 유지하는 경우 잔차 분기와 항등 shortcut 둘 다 `(N, 256, 56, 56)`을 출력합니다. [원 논문 Table 1과 Figure 5](https://arxiv.org/html/1512.03385#S3.SS3)
+
 ??? info "ResNet-50의 '50층'은 블록 50개일까요?"
-    아닙니다. 관례적으로 합성곱과 마지막 분류 레이어 등을 세는 이름입니다. ResNet-50은 네 개 stage에 `[3,4,6,3]`개의 **Bottleneck block**을 배치합니다. 이것을 그대로 50개의 블록이라고 부르면 틀립니다.
+    ResNet-50의 네 stage에는 `3+4+6+3=16`개의 Bottleneck 블록이 있습니다. Stem 합성곱 1개, 주 경로의 합성곱 `16×3=48`개, 마지막 분류층 1개를 합하면 50층입니다. 같은 방식으로 ResNet-34는 `1+16×2+1=34`층입니다.
 
 ## 5. ResNet-18, 34, 50 비교
 
@@ -100,7 +102,7 @@ x → 1×1 Conv(채널 축소) → 3×3 Conv(공간 특징)
 
 ## 6. 실제 코드에서 확인할 부분
 
-[이 사이트의 `cv_models/resnet.py` 원본](https://github.com/jeon0333/cv-study/blob/main/cv_models/resnet.py)에는 CIFAR-10 학습을 위한 `BasicBlock`과 `TinyResNet` 구현을 넣었습니다. 주요 부분은 다음과 같습니다.
+[이 사이트의 `cv_models/resnet.py` 원본](https://github.com/jmin123/cv-study/blob/main/cv_models/resnet.py)에는 CIFAR-10 학습을 위한 `BasicBlock`과 `TinyResNet` 구현을 넣었습니다. 주요 부분은 다음과 같습니다.
 
 ```python
 if stride != 1 or in_channels != out_channels:
