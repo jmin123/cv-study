@@ -98,6 +98,14 @@ nav:
       - '4. 논문 실험 읽기': papers/densenet/04-results.md
       - '5. PyTorch 실습': papers/densenet/05-lab.md
       - '6. 확인 문제와 정리': papers/densenet/06-quiz.md
+  - '03 · U-Net':
+      - 이 단원의 목표: papers/unet/index.md
+      - '1. 픽셀별 예측과 마스크': papers/unet/01-segmentation.md
+      - '2. 인코더와 디코더': papers/unet/02-architecture.md
+      - '3. 스킵 연결과 크롭': papers/unet/03-skip-connections.md
+      - '4. 논문 실험 읽기': papers/unet/04-paper-results.md
+      - '5. PyTorch 실습': papers/unet/05-lab.md
+      - '6. 확인 문제와 정리': papers/unet/06-quiz.md
   - 실험 노트:
       - 실험 기록법: experiments/index.md
       - 첫 실험 계획: experiments/resnet-first-run.md
