@@ -7,6 +7,8 @@
 
 DenseNet 읽기를 마쳤습니다. 이제 U-Net에서 특징을 이어 붙여 픽셀마다 마스크를 예측하는 방법을 공부합니다.
 
+[ResNet·DenseNet·U-Net의 개선점 한눈에 보기](model-comparison.md)
+
 ## 어디서부터 읽으면 좋을까요?
 
 <div class="study-cards">
