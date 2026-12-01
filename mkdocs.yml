@@ -76,6 +76,7 @@ nav:
   - 학습 시작:
       - 학습 안내: guide.md
       - 전체 로드맵: roadmap.md
+      - 세 모델의 개선점 비교: model-comparison.md
       - 학습 진행표: progress.md
   - 기초 개념:
       - CNN 한 장 이해하기: basics/cnn.md

@@ -4,6 +4,12 @@ ResNet을 마쳤다면 이번에는 **연결된 특징을 어떻게 합칠 것�
 
 논문은 Gao Huang, Zhuang Liu, Laurens van der Maaten, Kilian Q. Weinberger의 *Densely Connected Convolutional Networks*입니다. 2016년 공개되었고 CVPR 2017에서 발표되었습니다. 아래 원문 읽기는 arXiv v5 기준입니다. [논문과 원문](https://arxiv.org/abs/1608.06993)
 
+## 이전보다 무엇이 좋아졌나 { #what-improved }
+
+ResNet의 덧셈은 두 경로의 값을 같은 채널에 합칩니다. DenseNet은 같은 블록 안에서 앞선 특징을 별도 채널로 이어 붙입니다. 블록이 입력 16채널에 새 특징 8채널을 보태면, 다음 층은 그 24채널을 모두 받아 필요한 조합을 만들 수 있습니다.
+
+논문의 CIFAR-10 증강 학습 비교에서 DenseNet-BC는 pre-activation ResNet-1001에 가까운 테스트 오류율을 얻었습니다. **비슷한 분류 성능을 훨씬 적은 학습 파라미터로 낸 것**이 이 비교에서 확인된 개선입니다. 실제 GPU 메모리에는 중간 특징의 크기와 구현 방식도 영향을 줍니다. [논문 실험 읽기](04-results.md) · [세 모델 한눈에 비교](../../model-comparison.md)
+
 ## 학습 목차
 
 | 순서 | 실습하거나 확인할 내용 |
