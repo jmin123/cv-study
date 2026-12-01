@@ -11,8 +11,8 @@
 | 00 | CNN / 역전파 기초 | convolution과 gradient는 무엇인가? | 학습 자료 준비됨 |
 | **01** | **ResNet (2015/2016)** | 깊은 신경망은 어떻게 안정적으로 학습할까? | **학습 완료** |
 | **02** | **[DenseNet](papers/densenet/index.md)** | 특성(feature)을 서로 어떻게 재사용할까? | **읽기 완료** |
-| **03** | **[U-Net](papers/unet/index.md)** | 픽셀마다 예측하는 구조는 어떻게 만들까? | **다음 학습 · 교재 준비됨** |
-| 04 | Vision Transformer (ViT) | 이미지를 패치로 나누어 분류할 때, 학습 데이터 규모는 어떤 영향을 줄까? | 향후 작성 예정 |
+| **03** | **[U-Net](papers/unet/index.md)** | 픽셀마다 예측하는 구조는 어떻게 만들까? | **교재 준비됨** |
+| **04** | **[Vision Transformer (ViT)](papers/vit/index.md)** | 이미지를 패치로 나누어 분류할 때, 학습 데이터 규모는 어떤 영향을 줄까? | **다음 학습 · 교재 준비됨** |
 | 05 | DETR | 객체 탐지를 set prediction 문제로 볼 수 있을까? | 향후 작성 예정 |
 | 06 | 자기지도·비전 표현 학습 | 레이블 없이 학습한 특징이 이후 과제에 얼마나 도움이 될까? | 대표 논문 선정 예정 |
 
@@ -33,4 +33,4 @@
 
 ## 지금 바로 이동하기
 
-[U-Net 단원 시작하기](papers/unet/index.md) · [학습 진행표](progress.md) · [새 논문을 추가하는 방법](templates/add-a-paper.md)
+[ViT 단원 시작하기](papers/vit/index.md) · [U-Net 단원 보기](papers/unet/index.md) · [학습 진행표](progress.md) · [새 논문을 추가하는 방법](templates/add-a-paper.md)

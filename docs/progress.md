@@ -1,9 +1,9 @@
 # 학습 진행표
 
-DenseNet 읽기를 마쳤고 다음 학습 주제는 U-Net입니다. 공부한 부분을 직접 체크하세요. 체크 상태는 **현재 브라우저의 로컬 저장 공간**에 보관되며, GitHub 계정이나 다른 기기와 자동으로 동기화되지는 않습니다.
+ResNet·DenseNet·U-Net에 이어 다음 학습 주제는 Vision Transformer(ViT)입니다. 공부한 부분을 직접 체크하세요. 체크 상태는 **현재 브라우저의 로컬 저장 공간**에 보관되며, GitHub 계정이나 다른 기기와 자동으로 동기화되지는 않습니다.
 
 <div class="study-progress">
-  <strong data-progress-count>0 / 20 완료</strong> <span style="float:right" data-progress-percent>0%</span>
+  <strong data-progress-count>0 / 26 완료</strong> <span style="float:right" data-progress-percent>0%</span>
   <div class="progress-rail"><span class="progress-fill" role="progressbar" aria-label="학습 진도" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-progress-bar></span></div>
   <ul class="study-checklist">
     <li><label><input type="checkbox" data-study-check="cnn"> <span><a href="../basics/cnn/">CNN의 입력·출력과 합성곱</a>을 설명할 수 있다.</span></label></li>
@@ -52,4 +52,17 @@ DenseNet 읽기를 마쳤고 다음 학습 주제는 U-Net입니다. 공부한 �
   <li><label><input type="checkbox" data-study-check="unet-quiz"> <span><a href="../papers/unet/06-quiz/">확인 문제</a>를 풀고 U-Net의 출력이 마스크로 바뀌는 과정을 설명할 수 있다.</span></label></li>
 </ul>
 
-상단 진행률은 기초 개념부터 U-Net까지 전체 체크 항목을 합산합니다. [U-Net 교재로 이동](papers/unet/index.md)
+[U-Net 교재로 이동](papers/unet/index.md)
+
+## ViT 확인 항목
+
+<ul class="study-checklist">
+  <li><label><input type="checkbox" data-study-check="vit-patches"> <span><a href="../papers/vit/01-patches/">패치 분할, [class] 토큰, 위치 임베딩</a>의 텐서 크기를 계산할 수 있다.</span></label></li>
+  <li><label><input type="checkbox" data-study-check="vit-attention"> <span><a href="../papers/vit/02-attention/">Scaled Dot-Product Self-Attention과 O(M²) 비용</a>을 설명할 수 있다.</span></label></li>
+  <li><label><input type="checkbox" data-study-check="vit-architecture"> <span><a href="../papers/vit/03-architecture/">Pre-LN Encoder 블록과 2D 위치 임베딩 보간</a>을 설명할 수 있다.</span></label></li>
+  <li><label><input type="checkbox" data-study-check="vit-results"> <span><a href="../papers/vit/04-results/">Table 2와 Table 5</a>를 사전학습 데이터 규모와 계산 비용 조건에 맞춰 읽을 수 있다.</span></label></li>
+  <li><label><input type="checkbox" data-study-check="vit-lab"> <span><a href="../papers/vit/05-lab/">PyTorch 실습</a>에서 패치 투영 등가성, 어텐션 합, 역전파를 확인했다.</span></label></li>
+  <li><label><input type="checkbox" data-study-check="vit-quiz"> <span><a href="../papers/vit/06-quiz/">이해도 확인 문제</a>를 풀고 ViT와 CNN의 귀납적 편향 차이를 말할 수 있다.</span></label></li>
+</ul>
+
+상단 진행률은 기초 개념부터 ViT까지 전체 체크 항목을 합산합니다. [ViT 교재로 이동](papers/vit/index.md)
